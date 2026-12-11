@@ -3,8 +3,16 @@ import math
 
 OPERACOES = ('+', '-', '*', '/')
 
+def _numero_finito(valor: float) -> bool:
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+        return False
+    try:
+        return math.isfinite(valor)
+    except OverflowError:
+        return False
+
 def calcular(numero1: float, numero2: float, operacao: str) -> float:
-    if not all(isinstance(x, (float, int)) and math.isfinite(x) for x in (numero1, numero2)):
+    if not all(_numero_finito(x) for x in (numero1, numero2)):
         raise ValueError("Informe números reais finitos.")
     if operacao not in OPERACOES:
         raise ValueError("Operação inválida. Use +, -, * ou /.")
@@ -18,7 +26,7 @@ def calcular(numero1: float, numero2: float, operacao: str) -> float:
         resultado = numero1 * numero2
     else:
         resultado = numero1 / numero2
-    if not math.isfinite(resultado):
+    if not _numero_finito(resultado):
         raise ValueError("O resultado excede o limite numérico suportado.")
     return resultado
 

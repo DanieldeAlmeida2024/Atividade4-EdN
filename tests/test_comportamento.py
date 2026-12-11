@@ -38,6 +38,18 @@ class TestesAtividade04(unittest.TestCase):
             with self.subTest(a=a, b=b, op=op), self.assertRaises(ValueError):
                 calc.calcular(a, b, op)
 
+    def test_calculo_rejeita_operando_fora_do_dominio(self):
+        for a in (10**400, True):
+            with self.subTest(tipo=type(a)), self.assertRaisesRegex(ValueError, "números reais finitos"):
+                calc.calcular(a, 1, "+")
+
+    def test_calculo_trata_resultado_inteiro_fora_da_faixa(self):
+        with self.assertRaisesRegex(ValueError, "resultado excede"):
+            calc.calcular(10**308, 10**308, "*")
+
+    def test_calculo_preserva_inteiros_validos(self):
+        self.assertEqual(2**53 + 1, calc.calcular(2**53, 1, "+"))
+
     def test_calculadora_recupera_de_divisao_por_zero(self):
         p = executar("1/calculadora.py", "6\n0\n/\n6\n2\n/\n")
         self.assertEqual(0, p.returncode, p.stderr)

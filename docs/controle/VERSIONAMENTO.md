@@ -2,6 +2,11 @@
 
 # Controle de versões — Atividade4-EdN
 
+## 1.0.1 documental — faixa numérica da calculadora (10/12/2026)
+
+- A validação converte falhas de representação numérica em `ValueError` e rejeita booleanos. A função preserva a aritmética dos operandos válidos e o terminal continua oferecendo nova tentativa quando recebe um erro de cálculo.
+- CT-04 cobre operandos e resultados fora da faixa, booleanos e soma inteira exata.
+
 **1.0.0 — 11/11/2026 — código `4fdca05322435b6f0e8f81c5b971607d724f8f58`**. Relato de inspeção, não de execução funcional.
 
 | Arquivo | ID | Versão |
