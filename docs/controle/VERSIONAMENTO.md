@@ -2,6 +2,10 @@
 
 # Controle de versões — Atividade4-EdN
 
+## Runtime das ações do CI · 20/12/2026
+
+Checkout 7.0.1 e setup-python 6.3.0 usam Node.js 24. A suíte dos quatro exercícios continua rodando em Python 3.12.
+
 ## 1.0.1 documental — faixa numérica da calculadora (10/12/2026)
 
 - A validação converte falhas de representação numérica em `ValueError` e rejeita booleanos. A função preserva a aritmética dos operandos válidos e o terminal continua oferecendo nova tentativa quando recebe um erro de cálculo.
