@@ -1,5 +1,6 @@
 """Testes de comportamento dos quatro exercícios interativos (sem rede)."""
 import importlib.util
+import os
 import pathlib
 import subprocess
 import sys
@@ -19,10 +20,16 @@ senha = importar("verificacao_de_senha", "3/verificacaoDeSenha.py")
 def executar(arquivo, entradas):
     return subprocess.run(
         [sys.executable, str(ROOT / arquivo)],
-        input=entradas, capture_output=True, text=True, timeout=10
+        input=entradas, capture_output=True, encoding="utf-8", timeout=10,
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
     )
 
 class TestesAtividade04(unittest.TestCase):
+    def test_notas_preserva_acentos_na_mensagem_de_entrada_invalida(self):
+        p = executar("2/registroDeNotas.py", "três\nfim\n")
+        self.assertEqual(0, p.returncode, p.stderr)
+        self.assertIn("'três' não é um número", p.stdout)
+
     def test_quatro_operacoes(self):
         for a, b, op, esperado in (
             (5, 2, '+', 7), (5, 2, '-', 3), (5, 2, '*', 10), (6, 2, '/', 3)
